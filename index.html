@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sandip 💌</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, #ffd6e8 10%, transparent 11%),
+    radial-gradient(circle at 80% 30%, #ffe3f1 12%, transparent 13%),
+    linear-gradient(135deg, #ffe6f0, #fff0f6);
+  background-size: 200px 200px, 250px 250px, cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', 'Comic Sans MS', cursive;
+  overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 8s linear infinite;
+  opacity: 0.7;
+}
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* Envelope */
+.envelope {
+  width: 360px;
+  height: 240px;
+  position: relative;
+  background: #ffb3d9;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 20px 40px rgba(255, 105, 180, 0.35);
+}
+.flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: #ff8fc3;
+  clip-path: polygon(0 0, 100% 0, 50% 55%);
+  transform-origin: top;
+  transition: transform 1s;
+}
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.card {
+  position: absolute;
+  inset: 14px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  transform: translateY(40px);
+  opacity: 0;
+  transition: 1s;
+}
+.envelope.open .card {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+h1 {
+  color: #ff4d88;
+  font-size: 1.7rem;
+}
+p {
+  color: #ff6fa5;
+  margin-bottom: 12px;
+}
+
+.secret {
+  font-size: 0.85rem;
+  color: #ff8fb8;
+  margin-bottom: 10px;
+  display: none;
+}
+
+.waiting {
+  font-size: 0.85rem;
+  color: #ff7aa8;
+  display: none;
+  margin-bottom: 8px;
+}
+
+button {
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #ff4d88;
+  color: white;
+}
+
+#noBtn {
+  background: #ffd1e3;
+  color: #ff4d88;
+  position: absolute;
+  animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(4deg); }
+  50% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.popup-box {
+  background: #fff;
+  padding: 24px;
+  border-radius: 22px;
+  text-align: center;
+  max-width: 280px;
+}
+.popup-box p {
+  color: #ff4d88;
+  margin-bottom: 16px;
+}
+.popup-box button {
+  background: #ff4d88;
+  color: white;
+}
+
+/* Final screen */
+.final-screen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 20;
+  padding: 20px;
+}
+.final-screen h2 {
+  color: #ff4d88;
+  font-size: 1.6rem;
+}
+.final-screen p {
+  color: #ff6fa5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+  <div class="card">
+    <h1>Poopoo 💕</h1>
+    <div class="secret" id="refreshLine">Refreshing already? Missed me that fast? 😌</div>
+    <div class="waiting" id="waitLine">Taking your time huh… I see how it is 😏</div>
+    <p>Will you be my Valentine, Sandyyy?</p>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙃</button>
+  </div>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <p id="popupText"></p>
+    <button onclick="confirmYes()">Okay okay 😌</button>
+  </div>
+</div>
+
+<div class="final-screen" id="finalScreen">
+  <div>
+    <h2>Congratulations 💘</h2>
+    <p>You are officially my Valentine.</p>
+    <p><strong>Screenshot this and send proof 😌📸</strong></p>
+  </div>
+</div>
+
+<script>
+// Envelope open
+const envelope = document.getElementById("envelope");
+envelope.addEventListener("click", () => envelope.classList.add("open"));
+
+// Floating hearts
+const emojis = ["💖","💕","💘","🎀","🌸"];
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (6 + Math.random()*4) + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 10000);
+}, 600);
+
+// Refresh secret
+const refreshLine = document.getElementById("refreshLine");
+if (sessionStorage.getItem("visited")) {
+  refreshLine.style.display = "block";
+}
+sessionStorage.setItem("visited", "true");
+
+// Waiting too long secret
+const waitLine = document.getElementById("waitLine");
+setTimeout(() => {
+  waitLine.style.display = "block";
+}, 12000);
+
+// Buttons
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const popup = document.getElementById("popup");
+const popupText = document.getElementById("popupText");
+const finalScreen = document.getElementById("finalScreen");
+
+// No button texts
+const noTexts = [
+  "Baby, no.",
+  "Sandyyy, think again.",
+  "Poopoo, don’t embarrass yourself.",
+  "Future Valentine, behave."
+];
+let i = 0;
+
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - 140);
+  const y = Math.random() * (window.innerHeight - 80);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noBtn.innerText = noTexts[i % noTexts.length];
+  i++;
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+// Disable No after timeout
+setTimeout(() => {
+  noBtn.style.display = "none";
+  waitLine.innerText = "No longer accepting No 😌";
+  waitLine.style.display = "block";
+}, 18000);
+
+// Yes popup lines
+const yesPopups = [
+  "If you insist so… 😏",
+  "Took you long enough 🙄💗",
+  "Obviously. What did you expect? 😌",
+  "Correct answer. Finally 😏💘"
+];
+
+yesBtn.addEventListener("click", () => {
+  popupText.innerText = yesPopups[Math.floor(Math.random() * yesPopups.length)];
+  popup.style.display = "flex";
+});
+
+function confirmYes() {
+  popup.style.display = "none";
+  finalScreen.style.display = "flex";
+}
+</script>
+
+</body>
+</html>
